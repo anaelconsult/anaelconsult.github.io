@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Consultation Spirituelle Numérologique – Découvrez les secrets de votre destinée grâce à une analyse numérologique personnalisée basée sur votre identité et votre date de naissance.">
+<meta name="keywords" content="numérologie, consultation spirituelle, analyse numérologique, chemin de vie, destin, vibrations, purification spirituelle">
+<meta name="author" content="Consultation Spirituelle Numérologique">
+<meta property="og:title" content="Consultation Spirituelle Numérologique">
+<meta property="og:description" content="Découvrez les secrets de votre destinée grâce à la numérologie.">
+<meta property="og:type" content="website">
+<title>Consultation Spirituelle Numérologique | Analyse Personnalisée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0e1a;
+  --navy-mid: #111827;
+  --navy-light: #1a2035;
+  --violet: #6b21a8;
+  --violet-mid: #7c3aed;
+  --violet-light: #a855f7;
+  --violet-pale: #c084fc;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --gold-pale: #fef3c7;
+  --white: #ffffff;
+  --off-white: #f8f5ff;
+  --text-muted: #a0aec0;
+  --text-body: #e2e8f0;
+  --border: rgba(212,175,55,0.2);
+  --glow-violet: rgba(124,58,237,0.3);
+  --glow-gold: rgba(212,175,55,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; font-size:16px; }
+
+body {
+  background: var(--navy);
+  color: var(--text-body);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--violet-mid); border-radius:3px; }
+
+/* ===== STARFIELD BACKGROUND ===== */
+#starfield {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:0; overflow:hidden;
+}
+.star {
+  position:absolute; border-radius:50%;
+  background:white; animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%,100%{opacity:var(--min-op,0.1);transform:scale(1);}
+  50%{opacity:var(--max-op,0.8);transform:scale(1.3);}
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  padding: 16px 40px;
+  display:flex; align-items:center; justify-content:space-between;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight:700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-decoration:none;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo-symbol { font-size:1.4rem; }
+.nav-links {
+  display:flex; align-items:center; gap:28px;
+  list-style:none;
+}
+.nav-links a {
+  font-family: 'Raleway', sans-serif;
+  font-size:0.82rem;
+  font-weight:500;
+  color: var(--text-muted);
+  text-decoration:none;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition: color 0.3s;
+  cursor:pointer;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--violet), var(--violet-mid));
+  color: white !important;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid var(--violet-light) !important;
+  transition: all 0.3s !important;
+  box-shadow: 0 0 20px var(--glow-violet);
+}
+.nav-cta:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important;
+  box-shadow: 0 0 30px var(--glow-gold) !important;
+  border-color: var(--gold) !important;
+}
+.hamburger {
+  display:none; background:none; border:none; cursor:pointer;
+  flex-direction:column; gap:5px;
+}
+.hamburger span { width:24px; height:2px; background:var(--gold); display:block; transition:0.3s; }
+.mobile-menu {
+  display:none; position:fixed; top:70px; left:0; right:0;
+  background:rgba(10,14,26,0.97); backdrop-filter:blur(20px);
+  padding:20px; z-index:999; border-bottom:1px solid var(--border);
+  flex-direction:column; gap:16px;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  color:var(--text-body); text-decoration:none; font-size:0.9rem;
+  padding:10px 0; border-bottom:1px solid var(--border);
+  cursor:pointer; font-family:'Raleway',sans-serif;
+}
+
+/* ===== SECTIONS SYSTEM ===== */
+.page-section { display:none; }
+.page-section.active { display:block; }
+
+/* ===== HERO ===== */
+#hero {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding: 120px 40px 80px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(107,33,168,0.25) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 20% 80%, rgba(212,175,55,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 50% at 80% 20%, rgba(124,58,237,0.1) 0%, transparent 60%);
+}
+.hero-mandala {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:600px; height:600px; opacity:0.04;
+  animation: rotateSlow 60s linear infinite;
+}
+@keyframes rotateSlow { from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+.hero-content { position:relative; z-index:2; max-width:800px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--border);
+  background: rgba(212,175,55,0.06);
+  padding:8px 20px; border-radius:30px;
+  font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:32px;
+  animation: fadeInDown 0.8s ease both;
+}
+.hero-badge-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.8);} }
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight:600;
+  line-height:1.15;
+  color: var(--white);
+  margin-bottom:24px;
+  animation: fadeInUp 0.9s ease 0.2s both;
+  text-shadow: 0 0 60px rgba(107,33,168,0.5);
+}
+.hero-title span { color: var(--gold); }
+.hero-subtitle {
+  font-size: clamp(0.95rem,2vw,1.2rem);
+  color: var(--text-muted);
+  font-weight:300;
+  line-height:1.8;
+  max-width:600px; margin:0 auto 40px;
+  animation: fadeInUp 0.9s ease 0.4s both;
+  font-style:italic;
+}
+.hero-numbers {
+  display:flex; justify-content:center; gap:40px; margin-bottom:48px;
+  animation: fadeInUp 0.9s ease 0.5s both;
+}
+.hero-num {
+  text-align:center;
+  border-left:1px solid var(--border); padding-left:40px;
+}
+.hero-num:first-child { border-left:none; padding-left:0; }
+.hero-num-val {
+  display:block; font-family:'Cinzel',serif; font-size:2rem;
+  color:var(--gold); font-weight:600;
+}
+.hero-num-label { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.15em; text-transform:uppercase; }
+.hero-buttons {
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  animation: fadeInUp 0.9s ease 0.6s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  color: var(--navy);
+  font-family:'Cinzel',serif;
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  padding:18px 40px;
+  border-radius:50px;
+  border:none; cursor:pointer;
+  transition: all 0.4s;
+  box-shadow: 0 8px 40px var(--glow-gold), 0 0 0 1px rgba(212,175,55,0.3);
+  position:relative; overflow:hidden;
+}
+.btn-primary::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,transparent 0%,rgba(255,255,255,0.2) 50%,transparent 100%);
+  transform:translateX(-100%); transition:0.5s;
+}
+.btn-primary:hover::before { transform:translateX(100%); }
+.btn-primary:hover {
+  transform:translateY(-3px);
+  box-shadow: 0 16px 50px var(--glow-gold), 0 0 0 2px var(--gold);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  font-family:'Raleway',sans-serif;
+  font-size:0.85rem;
+  font-weight:500;
+  letter-spacing:0.12em;
+  padding:18px 36px;
+  border-radius:50px;
+  border:1px solid rgba(255,255,255,0.2);
+  cursor:pointer; transition:all 0.3s;
+}
+.btn-secondary:hover {
+  border-color:var(--violet-light);
+  color:var(--violet-pale);
+  background:rgba(107,33,168,0.1);
+}
+.scroll-indicator {
+  position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  animation: fadeIn 1s ease 1.2s both;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background:linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+.scroll-text { font-size:0.65rem; letter-spacing:0.2em; color:var(--text-muted); text-transform:uppercase; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+/* ===== SECTIONS GÉNÉRAL ===== */
+.section {
+  position:relative; z-index:1;
+  padding: 100px 40px;
+  max-width: 1200px; margin:0 auto;
+}
+.section-header { text-align:center; margin-bottom:70px; }
+.section-eyebrow {
+  font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--gold); font-weight:500; margin-bottom:16px;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+}
+.section-eyebrow::before,.section-eyebrow::after {
+  content:''; width:40px; height:1px; background:var(--gold); opacity:0.4;
+}
+.section-title {
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  color:var(--white); font-weight:600;
+  margin-bottom:20px; line-height:1.2;
+}
+.section-title span { color:var(--gold); }
+.section-desc {
+  color:var(--text-muted); font-size:1rem;
+  max-width:600px; margin:0 auto; line-height:1.8; font-style:italic;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  position:relative; z-index:1;
+  width:100%; max-width:1200px; margin:0 auto;
+  height:1px; background:var(--border);
+}
+.divider::before {
+  content:'✦'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  color:var(--gold); font-size:0.8rem;
+  background:var(--navy); padding:0 12px;
+}
+
+/* ===== AVANTAGES ===== */
+.benefits-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px;
+}
+.benefit-card {
+  background: linear-gradient(135deg, rgba(26,32,53,0.8), rgba(17,24,39,0.6));
+  border:1px solid var(--border);
+  border-radius:16px; padding:36px 28px;
+  transition:all 0.4s;
+  position:relative; overflow:hidden;
+}
+.benefit-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0); transition:0.4s;
+}
+.benefit-card:hover { transform:translateY(-8px); border-color:rgba(212,175,55,0.4); }
+.benefit-card:hover::before { transform:scaleX(1); }
+.benefit-icon {
+  width:60px; height:60px;
+  background:linear-gradient(135deg,rgba(107,33,168,0.3),rgba(212,175,55,0.1));
+  border:1px solid var(--border); border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem; margin-bottom:20px;
+}
+.benefit-title {
+  font-family:'Cinzel',serif; font-size:1rem;
+  color:var(--white); margin-bottom:12px; font-weight:600;
+}
+.benefit-desc { font-size:0.88rem; color:var(--text-muted); line-height:1.7; }
+
+/* ===== PROCESS ===== */
+.process-section { background:linear-gradient(180deg,transparent,rgba(107,33,168,0.05),transparent); }
+.process-steps {
+  display:flex; gap:0; position:relative; flex-wrap:nowrap;
+}
+.process-steps::before {
+  content:''; position:absolute; top:36px; left:10%; right:10%;
+  height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+.process-step { flex:1; text-align:center; padding:0 20px; position:relative; }
+.step-number {
+  width:72px; height:72px; border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  border:2px solid var(--gold); color:var(--gold);
+  font-family:'Cinzel',serif; font-size:1.3rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 24px; position:relative; z-index:1;
+  box-shadow:0 0 30px var(--glow-violet);
+}
+.step-title { font-family:'Cinzel',serif; font-size:0.95rem; color:var(--white); margin-bottom:10px; }
+.step-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.6; }
+
+/* ===== BOUTIQUE ===== */
+.products-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:28px;
+}
+.product-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.9),rgba(17,24,39,0.7));
+  border:1px solid var(--border); border-radius:16px;
+  overflow:hidden; transition:all 0.4s; cursor:pointer;
+}
+.product-card:hover { transform:translateY(-6px); border-color:rgba(212,175,55,0.5); }
+.product-img {
+  width:100%; height:180px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:4rem;
+  background:linear-gradient(135deg,rgba(107,33,168,0.15),rgba(212,175,55,0.05));
+  border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+}
+.product-img-glow {
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(212,175,55,0.1),transparent 70%);
+}
+.product-body { padding:20px; }
+.product-name { font-family:'Cinzel',serif; font-size:0.92rem; color:var(--white); margin-bottom:8px; }
+.product-desc { font-size:0.78rem; color:var(--text-muted); line-height:1.6; margin-bottom:16px; }
+.product-footer { display:flex; align-items:center; justify-content:space-between; }
+.product-price { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); font-weight:600; }
+.btn-order {
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  color:white; border:none; border-radius:20px;
+  padding:8px 18px; font-size:0.76rem; cursor:pointer;
+  letter-spacing:0.08em; transition:all 0.3s;
+  box-shadow:0 4px 15px var(--glow-violet);
+}
+.btn-order:hover { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-section { overflow:hidden; }
+.testimonials-track {
+  display:flex; gap:24px; padding:20px 0;
+  animation: slideLeft 40s linear infinite;
+}
+.testimonials-track:hover { animation-play-state:paused; }
+@keyframes slideLeft { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.testimonial-card {
+  min-width:320px; max-width:320px;
+  background:linear-gradient(135deg,rgba(26,32,53,0.9),rgba(17,24,39,0.7));
+  border:1px solid var(--border); border-radius:16px;
+  padding:28px;
+}
+.testimonial-stars { color:var(--gold); font-size:0.9rem; margin-bottom:16px; letter-spacing:3px; }
+.testimonial-text { font-size:0.88rem; color:var(--text-muted); line-height:1.7; font-style:italic; margin-bottom:20px; }
+.testimonial-author { display:flex; align-items:center; gap:12px; }
+.testimonial-avatar {
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; color:white; font-family:'Cinzel',serif;
+  font-weight:700;
+}
+.testimonial-name { font-family:'Cinzel',serif; font-size:0.85rem; color:var(--white); }
+.testimonial-location { font-size:0.72rem; color:var(--text-muted); }
+
+/* ===== FAQ ===== */
+.faq-list { max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+.faq-item {
+  background:linear-gradient(135deg,rgba(26,32,53,0.8),rgba(17,24,39,0.6));
+  border:1px solid var(--border); border-radius:12px; overflow:hidden;
+}
+.faq-question {
+  padding:22px 28px; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'Raleway',sans-serif; font-weight:500;
+  font-size:0.95rem; color:var(--white); user-select:none;
+  transition:color 0.3s;
+}
+.faq-question:hover { color:var(--gold); }
+.faq-icon {
+  width:24px; height:24px; border-radius:50%;
+  background:rgba(107,33,168,0.3); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold); font-size:1rem; transition:transform 0.3s;
+  flex-shrink:0;
+}
+.faq-item.open .faq-icon { transform:rotate(45deg); }
+.faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.faq-answer-inner { padding:0 28px 22px; font-size:0.88rem; color:var(--text-muted); line-height:1.8; }
+
+/* ===== CTA BAND ===== */
+.cta-band {
+  position:relative; z-index:1;
+  background:linear-gradient(135deg,rgba(107,33,168,0.3),rgba(212,175,55,0.08));
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:80px 40px; text-align:center;
+}
+.cta-band-title {
+  font-family:'Cinzel',serif; font-size:clamp(1.5rem,3vw,2.2rem);
+  color:var(--white); margin-bottom:16px; font-weight:600;
+}
+.cta-band-sub { color:var(--text-muted); margin-bottom:36px; font-style:italic; }
+.whatsapp-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white; padding:16px 36px; border-radius:50px; border:none;
+  cursor:pointer; font-family:'Raleway',sans-serif; font-weight:600;
+  font-size:0.9rem; letter-spacing:0.05em;
+  box-shadow:0 8px 30px rgba(37,211,102,0.3); transition:all 0.3s;
+  text-decoration:none;
+}
+.whatsapp-btn:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(37,211,102,0.4); }
+
+/* ===== ORDER FORM ===== */
+.order-page {
+  position:relative; z-index:1;
+  min-height:100vh; padding:120px 40px 80px;
+  display:flex; align-items:flex-start; justify-content:center;
+}
+.order-container { max-width:760px; width:100%; }
+.order-header { text-align:center; margin-bottom:50px; }
+.order-title { font-family:'Cinzel',serif; font-size:2rem; color:var(--white); margin-bottom:12px; }
+.order-subtitle { color:var(--text-muted); font-style:italic; }
+.form-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.95),rgba(17,24,39,0.9));
+  border:1px solid var(--border); border-radius:20px; padding:48px;
+}
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px; }
+.form-group { display:flex; flex-direction:column; gap:8px; }
+.form-group.full { grid-column:1/-1; }
+.form-label {
+  font-size:0.76rem; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--gold); font-weight:500;
+}
+.form-input, .form-select {
+  background:rgba(10,14,26,0.6); border:1px solid var(--border);
+  border-radius:10px; padding:14px 18px;
+  color:var(--white); font-family:'Raleway',sans-serif; font-size:0.92rem;
+  outline:none; transition:all 0.3s; width:100%;
+}
+.form-input::placeholder { color:rgba(160,174,192,0.4); }
+.form-input:focus, .form-select:focus { border-color:var(--violet-light); box-shadow:0 0 0 3px var(--glow-violet); }
+.form-select option { background:var(--navy-mid); }
+.form-optional { font-size:0.7rem; color:var(--text-muted); margin-left:6px; }
+
+.order-summary {
+  background:linear-gradient(135deg,rgba(107,33,168,0.12),rgba(212,175,55,0.05));
+  border:1px solid var(--border); border-radius:12px;
+  padding:24px 28px; margin:32px 0;
+  display:flex; align-items:center; gap:20px;
+}
+.summary-icon { font-size:2.5rem; }
+.summary-content { flex:1; }
+.summary-title { font-family:'Cinzel',serif; font-size:1rem; color:var(--white); margin-bottom:4px; }
+.summary-detail { font-size:0.82rem; color:var(--text-muted); line-height:1.6; }
+.summary-price { font-family:'Cinzel',serif; font-size:1.6rem; color:var(--gold); font-weight:700; }
+
+.payment-methods { margin-bottom:32px; }
+.payment-title { font-size:0.76rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+.payment-options { display:flex; gap:12px; flex-wrap:wrap; }
+.payment-option {
+  flex:1; min-width:140px;
+  background:rgba(10,14,26,0.6); border:2px solid var(--border);
+  border-radius:12px; padding:16px; cursor:pointer;
+  transition:all 0.3s; text-align:center;
+}
+.payment-option.selected { border-color:var(--gold); background:rgba(212,175,55,0.05); }
+.payment-option input { display:none; }
+.payment-option-icon { font-size:1.6rem; display:block; margin-bottom:6px; }
+.payment-option-name { font-size:0.82rem; color:var(--white); font-weight:500; }
+.payment-option-desc { font-size:0.72rem; color:var(--text-muted); }
+
+.btn-pay {
+  width:100%; padding:20px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy); border:none; border-radius:14px;
+  font-family:'Cinzel',serif; font-size:1rem; font-weight:700;
+  letter-spacing:0.15em; text-transform:uppercase; cursor:pointer;
+  transition:all 0.4s; box-shadow:0 8px 40px var(--glow-gold);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.btn-pay:hover { transform:translateY(-3px); box-shadow:0 16px 50px var(--glow-gold); }
+.btn-pay .lock-icon { font-size:1rem; }
+
+/* ===== CONFIRMATION PAGE ===== */
+.confirmation-page {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1; padding:120px 40px 80px;
+}
+.confirmation-card {
+  max-width:600px; width:100%; text-align:center;
+  background:linear-gradient(135deg,rgba(26,32,53,0.95),rgba(17,24,39,0.9));
+  border:1px solid var(--border); border-radius:24px; padding:60px 48px;
+}
+.confirmation-icon {
+  width:100px; height:100px; border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  margin:0 auto 32px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.8rem;
+  box-shadow:0 0 60px var(--glow-violet);
+  animation:confirmPulse 2s ease-in-out infinite;
+}
+@keyframes confirmPulse { 0%,100%{box-shadow:0 0 40px var(--glow-violet);} 50%{box-shadow:0 0 80px rgba(124,58,237,0.5);} }
+.confirmation-title {
+  font-family:'Cinzel',serif; font-size:1.8rem; color:var(--gold);
+  margin-bottom:24px;
+}
+.confirmation-msg { color:var(--text-muted); line-height:1.8; font-size:0.95rem; margin-bottom:36px; }
+.confirmation-ref {
+  display:inline-block; background:rgba(212,175,55,0.08);
+  border:1px solid var(--border); border-radius:8px;
+  padding:10px 24px; font-family:'Cinzel',serif; font-size:0.85rem;
+  color:var(--gold); letter-spacing:0.15em; margin-bottom:36px;
+}
+
+/* ===== BLOG ===== */
+.blog-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:32px;
+}
+.blog-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.9),rgba(17,24,39,0.7));
+  border:1px solid var(--border); border-radius:16px; overflow:hidden;
+  transition:all 0.4s; cursor:pointer;
+}
+.blog-card:hover { transform:translateY(-6px); border-color:rgba(212,175,55,0.4); }
+.blog-card-thumb {
+  height:160px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:4rem;
+  background:linear-gradient(135deg,rgba(107,33,168,0.2),rgba(212,175,55,0.05));
+  border-bottom:1px solid var(--border);
+}
+.blog-card-body { padding:24px; }
+.blog-tag {
+  display:inline-block; background:rgba(107,33,168,0.2); border:1px solid rgba(107,33,168,0.3);
+  color:var(--violet-pale); font-size:0.7rem; letter-spacing:0.15em;
+  text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:12px;
+}
+.blog-card-title { font-family:'Cinzel',serif; font-size:1rem; color:var(--white); margin-bottom:10px; line-height:1.4; }
+.blog-card-excerpt { font-size:0.82rem; color:var(--text-muted); line-height:1.7; margin-bottom:16px; }
+.blog-card-meta { display:flex; justify-content:space-between; align-items:center; }
+.blog-read-more { font-size:0.78rem; color:var(--gold); letter-spacing:0.1em; }
+.blog-date { font-size:0.72rem; color:var(--text-muted); }
+
+/* ===== ARTICLE VIEW ===== */
+.article-page { position:relative; z-index:1; padding:120px 40px 80px; }
+.article-container { max-width:780px; margin:0 auto; }
+.article-header { text-align:center; margin-bottom:50px; }
+.article-title { font-family:'Cinzel',serif; font-size:clamp(1.6rem,3vw,2.4rem); color:var(--white); margin-bottom:16px; line-height:1.3; }
+.article-meta { font-size:0.82rem; color:var(--text-muted); margin-bottom:24px; }
+.article-body { color:var(--text-body); line-height:1.9; font-size:0.95rem; }
+.article-body h2 { font-family:'Cinzel',serif; font-size:1.3rem; color:var(--gold); margin:36px 0 16px; }
+.article-body h3 { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--violet-pale); margin:28px 0 12px; }
+.article-body p { margin-bottom:20px; }
+.article-body ul { list-style:none; margin-bottom:20px; }
+.article-body ul li { padding:6px 0 6px 24px; position:relative; }
+.article-body ul li::before { content:'✦'; position:absolute; left:0; color:var(--gold); font-size:0.7rem; top:8px; }
+.article-body blockquote {
+  border-left:3px solid var(--gold); padding:16px 24px; margin:24px 0;
+  background:rgba(212,175,55,0.05); border-radius:0 8px 8px 0;
+  color:var(--gold-pale); font-style:italic;
+}
+.back-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--gold); background:none; border:none; cursor:pointer;
+  font-family:'Raleway',sans-serif; font-size:0.85rem;
+  letter-spacing:0.1em; margin-bottom:36px; transition:gap 0.3s;
+}
+.back-btn:hover { gap:12px; }
+
+/* ===== ADMIN ===== */
+.admin-page { min-height:100vh; position:relative; z-index:1; }
+.admin-login {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:40px;
+}
+.admin-login-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.98),rgba(17,24,39,0.95));
+  border:1px solid var(--border); border-radius:20px; padding:48px;
+  max-width:420px; width:100%; text-align:center;
+}
+.admin-login-title { font-family:'Cinzel',serif; font-size:1.6rem; color:var(--white); margin-bottom:8px; }
+.admin-login-sub { color:var(--text-muted); margin-bottom:36px; font-size:0.85rem; }
+.admin-dashboard { display:flex; min-height:100vh; }
+.admin-sidebar {
+  width:260px; background:rgba(17,24,39,0.98);
+  border-right:1px solid var(--border); padding:24px 0;
+  flex-shrink:0; position:fixed; top:0; bottom:0; overflow-y:auto;
+}
+.admin-logo {
+  padding:20px 24px 32px;
+  font-family:'Cinzel',serif; font-size:1rem; color:var(--gold);
+  border-bottom:1px solid var(--border); margin-bottom:16px;
+}
+.admin-nav-item {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 24px; cursor:pointer; transition:all 0.3s;
+  font-size:0.85rem; color:var(--text-muted); font-weight:500;
+}
+.admin-nav-item:hover, .admin-nav-item.active { color:var(--white); background:rgba(107,33,168,0.15); border-left:2px solid var(--violet); }
+.admin-nav-item span { font-size:1.1rem; }
+.admin-content { margin-left:260px; flex:1; padding:32px; min-height:100vh; }
+.admin-top-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:36px;
+}
+.admin-top-title { font-family:'Cinzel',serif; font-size:1.4rem; color:var(--white); }
+.admin-top-bar-right { display:flex; gap:12px; align-items:center; }
+.admin-btn-sm {
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  color:white; border:none; border-radius:8px; padding:10px 20px;
+  font-size:0.8rem; cursor:pointer; transition:all 0.3s;
+}
+.admin-btn-sm:hover { opacity:0.85; }
+.admin-btn-gold {
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--navy); border:none; border-radius:8px; padding:10px 20px;
+  font-size:0.8rem; cursor:pointer; font-weight:600; transition:all 0.3s;
+}
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:32px; }
+.stat-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.9),rgba(17,24,39,0.7));
+  border:1px solid var(--border); border-radius:14px; padding:24px;
+}
+.stat-label { font-size:0.72rem; color:var(--text-muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:8px; }
+.stat-value { font-family:'Cinzel',serif; font-size:2rem; color:var(--gold); }
+.stat-change { font-size:0.75rem; color:#48bb78; margin-top:4px; }
+.admin-table-card {
+  background:linear-gradient(135deg,rgba(26,32,53,0.9),rgba(17,24,39,0.7));
+  border:1px solid var(--border); border-radius:14px; overflow:hidden;
+}
+.admin-table-header {
+  padding:20px 24px; border-bottom:1px solid var(--border);
+  font-family:'Cinzel',serif; font-size:0.95rem; color:var(--white);
+  display:flex; justify-content:space-between; align-items:center;
+}
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; padding:14px 20px; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid var(--border); }
+td { padding:14px 20px; font-size:0.85rem; color:var(--text-body); border-bottom:1px solid rgba(212,175,55,0.05); }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(107,33,168,0.05); }
+.status-badge {
+  display:inline-block; padding:4px 12px; border-radius:20px; font-size:0.72rem; font-weight:500;
+}
+.status-paid { background:rgba(72,187,120,0.15); color:#68d391; border:1px solid rgba(72,187,120,0.2); }
+.status-pending { background:rgba(237,137,54,0.15); color:#f6ad55; border:1px solid rgba(237,137,54,0.2); }
+.status-cancelled { background:rgba(245,101,101,0.15); color:#fc8181; border:1px solid rgba(245,101,101,0.2); }
+.admin-panel { display:none; }
+.admin-panel.active { display:block; }
+
+/* ===== FOOTER ===== */
+footer {
+  position:relative; z-index:1;
+  background:rgba(8,11,22,0.95); border-top:1px solid var(--border);
+  padding:70px 40px 30px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; max-width:1200px; margin:0 auto 50px; }
+.footer-brand-name { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); margin-bottom:16px; }
+.footer-brand-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.7; margin-bottom:20px; }
+.footer-social { display:flex; gap:12px; }
+.footer-social-btn {
+  width:38px; height:38px; border-radius:8px;
+  background:rgba(107,33,168,0.2); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; cursor:pointer; transition:all 0.3s; text-decoration:none;
+}
+.footer-social-btn:hover { background:rgba(212,175,55,0.1); border-color:var(--gold); }
+.footer-col-title { font-family:'Cinzel',serif; font-size:0.85rem; color:var(--white); margin-bottom:20px; letter-spacing:0.1em; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-links li a, .footer-links li span {
+  font-size:0.82rem; color:var(--text-muted); cursor:pointer;
+  transition:color 0.3s; text-decoration:none;
+}
+.footer-links li a:hover, .footer-links li span:hover { color:var(--gold); }
+.footer-bottom {
+  max-width:1200px; margin:0 auto;
+  border-top:1px solid var(--border); padding-top:24px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+.footer-copy { font-size:0.75rem; color:var(--text-muted); }
+.footer-legal { font-size:0.75rem; color:var(--text-muted); display:flex; gap:20px; }
+.footer-legal span { cursor:pointer; transition:color 0.3s; }
+.footer-legal span:hover { color:var(--gold); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1024px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .benefits-grid { grid-template-columns:repeat(2,1fr); }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .admin-sidebar { width:220px; }
+  .admin-content { margin-left:220px; }
+}
+@media (max-width:768px) {
+  nav { padding:14px 20px; }
+  .section { padding:60px 20px; }
+  .hero { padding:100px 20px 60px; }
+  .benefits-grid { grid-template-columns:1fr; }
+  .process-steps { flex-direction:column; align-items:center; }
+  .process-steps::before { display:none; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-card { padding:28px 20px; }
+  .hero-numbers { gap:20px; }
+  .footer-grid { grid-template-columns:1fr; }
+  .admin-dashboard { flex-direction:column; }
+  .admin-sidebar { width:100%; position:relative; }
+  .admin-content { margin-left:0; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .blog-grid { grid-template-columns:1fr; }
+  .order-summary { flex-direction:column; align-items:flex-start; gap:8px; text-align:left; }
+  .payment-options { flex-direction:column; }
+  .payment-option { width:100%; }
+  .admin-table-card { overflow-x:auto; }
+  table { min-width:600px; }
+}
+@media (max-width:480px) {
+  .hero-num { padding-left:20px; }
+  .hero-numbers { gap:16px; flex-wrap:wrap; }
+  .hero-buttons { flex-direction:column; width:100%; }
+  .hero-buttons a, .hero-buttons button { width:100%; text-align:center; }
+  .stats-grid { grid-template-columns:1fr; }
+  .order-container { padding:0; }
+  .form-card { padding:20px 16px; }
+  .btn-pay { font-size:0.85rem; padding:16px; width:100%; }
+  .summary-price { font-size:1.3rem; }
+  table { min-width:520px; font-size:0.85rem; }
+}
+
+/* ===== LOADING SPINNER ===== */
+.spinner-overlay {
+  position:fixed; inset:0; z-index:9999;
+  background:var(--navy); display:flex; align-items:center; justify-content:center;
+  transition:opacity 0.5s;
+}
+.spinner-overlay.hidden { opacity:0; pointer-events:none; }
+.spinner {
+  width:60px; height:60px; border-radius:50%;
+  border:3px solid rgba(212,175,55,0.1);
+  border-top-color:var(--gold); border-right-color:var(--violet);
+  animation:spin 1s ease-in-out infinite;
+}
+@keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+.spinner-text { margin-top:16px; color:var(--text-muted); font-size:0.8rem; letter-spacing:0.2em; }
+
+/* ===== TOAST ===== */
+.toast {
+  position:fixed; bottom:30px; right:30px; z-index:9000;
+  background:linear-gradient(135deg,var(--violet),var(--violet-mid));
+  color:white; padding:16px 24px; border-radius:12px;
+  font-size:0.88rem; box-shadow:0 8px 30px rgba(0,0,0,0.3);
+  transform:translateY(100px); opacity:0; transition:all 0.4s;
+  max-width:320px;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ===== CART ===== */
+.cart-badge {
+  position:relative; cursor:pointer;
+  background:none; border:none; color:var(--text-muted);
+  font-size:1.3rem; transition:color 0.3s;
+}
+.cart-badge:hover { color:var(--gold); }
+.cart-count {
+  position:absolute; top:-6px; right:-6px;
+  width:18px; height:18px; border-radius:50%;
+  background:var(--gold); color:var(--navy);
+  font-size:0.65rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.cart-panel {
+  position:fixed; top:0; right:0; bottom:0; width:380px; z-index:2000;
+  background:rgba(17,24,39,0.98); backdrop-filter:blur(20px);
+  border-left:1px solid var(--border);
+  transform:translateX(100%); transition:transform 0.4s ease;
+  padding:24px; overflow-y:auto;
+}
+.cart-panel.open { transform:translateX(0); }
+.cart-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1999;
+  display:none; backdrop-filter:blur(4px);
+}
+.cart-overlay.open { display:block; }
+.cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.cart-title { font-family:'Cinzel',serif; font-size:1.1rem; color:var(--white); }
+.cart-close { background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer; }
+.cart-items { display:flex; flex-direction:column; gap:16px; margin-bottom:24px; }
+.cart-item { display:flex; gap:12px; align-items:center; padding:12px; background:rgba(26,32,53,0.6); border:1px solid var(--border); border-radius:10px; }
+.cart-item-icon { font-size:2rem; flex-shrink:0; }
+.cart-item-details { flex:1; }
+.cart-item-name { font-size:0.85rem; color:var(--white); margin-bottom:4px; }
+.cart-item-price { font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold); }
+.cart-item-remove { background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:1.1rem; transition:color 0.2s; }
+.cart-item-remove:hover { color:#fc8181; }
+.cart-total { border-top:1px solid var(--border); padding-top:20px; display:flex; justify-content:space-between; margin-bottom:20px; }
+.cart-total-label { font-size:0.85rem; color:var(--text-muted); }
+.cart-total-val { font-family:'Cinzel',serif; font-size:1.3rem; color:var(--gold); }
+.btn-checkout { width:100%; padding:16px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); border:none; border-radius:10px; font-family:'Cinzel',serif; font-weight:700; font-size:0.9rem; cursor:pointer; transition:all 0.3s; }
+.btn-checkout:hover { opacity:0.9; transform:translateY(-2px); }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="spinner-overlay" id="spinner">
+  <div style="text-align:center">
+    <div class="spinner"></div>
+    <p class="spinner-text">CHARGEMENT...</p>
+  </div>
+</div>
+
+<!-- STARFIELD -->
+<div id="starfield"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <span class="cart-title">🛒 Panier Spirituel</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total">
+    <span class="cart-total-label">Total</span>
+    <span class="cart-total-val" id="cartTotal">0 FCFA</span>
+  </div>
+  <button class="btn-checkout" onclick="cartCheckout()">COMMANDER TOUT ✦</button>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a class="nav-logo" onclick="showPage('home')">
+    <span class="nav-logo-symbol">✦</span>
+    Consultation Spirituelle Numérologique
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Accueil</a></li>
+    <li><a onclick="showPage('boutique')">Boutique</a></li>
+    <li><a onclick="showPage('blog')">Blog</a></li>
+    <li><a onclick="showPage('about')">À Propos</a></li>
+    <li>
+      <button class="cart-badge" onclick="toggleCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+    </li>
+    <li><a class="nav-cta" onclick="showPage('order')">LANCER MON ANALYSE</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobile()" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMobile()">🏠 Accueil</a>
+  <a onclick="showPage('boutique');closeMobile()">🛍️ Boutique</a>
+  <a onclick="showPage('blog');closeMobile()">📖 Blog</a>
+  <a onclick="showPage('about');closeMobile()">✨ À Propos</a>
+  <a onclick="showPage('order');closeMobile()">🔮 Lancer mon Analyse</a>
+  <a onclick="toggleCart();closeMobile()">🛒 Panier (<span id="mobileCartCount">0</span>)</a>
+</div>
+
+<!-- ============================================================
+     PAGE : ACCUEIL
+     ============================================================ -->
+<div id="page-home" class="page-section active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="140" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="60" stroke="white" stroke-width="0.5"/>
+      <polygon points="200,30 340,280 60,280" stroke="white" stroke-width="0.5" fill="none"/>
+      <polygon points="200,370 60,120 340,120" stroke="white" stroke-width="0.5" fill="none"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="0.3"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="0.3"/>
+      <line x1="60" y1="60" x2="340" y2="340" stroke="white" stroke-width="0.3"/>
+      <line x1="340" y1="60" x2="60" y2="340" stroke="white" stroke-width="0.3"/>
+      <circle cx="200" cy="200" r="8" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="20" r="4" fill="white" opacity="0.5"/>
+      <circle cx="200" cy="380" r="4" fill="white" opacity="0.5"/>
+      <circle cx="20" cy="200" r="4" fill="white" opacity="0.5"/>
+      <circle cx="380" cy="200" r="4" fill="white" opacity="0.5"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Consultation Spirituelle Authentique</div>
+      <h1 class="hero-title">Découvrez les secrets de<br><span>votre destinée</span> grâce à<br>la numérologie.</h1>
+      <p class="hero-subtitle">Analyse personnalisée basée sur votre identité et votre date de naissance. Révélez votre chemin de vie, votre mission d'âme et les vibrations qui guident votre existence.</p>
+      <div class="hero-numbers">
+        <div class="hero-num"><span class="hero-num-val">2,400+</span><span class="hero-num-label">Consultations</span></div>
+        <div class="hero-num"><span class="hero-num-val">98%</span><span class="hero-num-label">Satisfaction</span></div>
+        <div class="hero-num"><span class="hero-num-val">24h</span><span class="hero-num-label">Délai max.</span></div>
+        <div class="hero-num"><span class="hero-num-val">11+</span><span class="hero-num-label">Années d'expérience</span></div>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="showPage('order')">✦ LANCER VOTRE ANALYSE</button>
+        <button class="btn-secondary" onclick="showPage('about')">En savoir plus</button>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Découvrir</span>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <div class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Pourquoi nous choisir</p>
+      <h2 class="section-title">Une analyse <span>profonde et personnalisée</span></h2>
+      <p class="section-desc">Chaque âme est unique. Votre analyse numérologique révèle les codes vibratoires inscrits dans votre identité et votre date de naissance.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🔮</div>
+        <h3 class="benefit-title">Analyse Complète</h3>
+        <p class="benefit-desc">Chemin de vie, nombre de destin, nombre d'expression, nombre d'âme, année personnelle et cycles karmiques analysés en profondeur.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3 class="benefit-title">Résultat Sous 24h</h3>
+        <p class="benefit-desc">Après validation de votre paiement, vous recevez votre analyse personnalisée par email ou WhatsApp dans un délai maximum de 24 heures.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">✦</div>
+        <h3 class="benefit-title">Authenticité & Précision</h3>
+        <p class="benefit-desc">Plus de 11 ans de pratique numérologique rigoureuse. Chaque lecture est réalisée manuellement avec soin, intuition et expertise spirituelle.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <h3 class="benefit-title">Confidentialité Totale</h3>
+        <p class="benefit-desc">Vos données personnelles sont traitées avec la plus grande discrétion. Aucune information n'est partagée avec des tiers.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💎</div>
+        <h3 class="benefit-title">Guidance Pratique</h3>
+        <p class="benefit-desc">Au-delà de l'analyse, vous recevez des conseils concrets pour aligner votre vie avec vos vibrations naturelles et atteindre vos objectifs.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌙</div>
+        <h3 class="benefit-title">Suivi Personnalisé</h3>
+        <p class="benefit-desc">Questions de suivi incluses. Un échange WhatsApp pour clarifier votre analyse et approfondir les points qui vous parlent le plus.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="position:relative;z-index:1;margin:0 40px;"></div>
+
+  <!-- PROCESS -->
+  <div class="section process-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Comment ça marche</p>
+      <h2 class="section-title">Votre parcours en <span>4 étapes simples</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h4 class="step-title">Remplissez le formulaire</h4>
+        <p class="step-desc">Partagez votre nom complet, prénom, date et lieu de naissance.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h4 class="step-title">Effectuez le paiement</h4>
+        <p class="step-desc">TMoney, Flooz ou carte bancaire. Paiement simple et sécurisé.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h4 class="step-title">Analyse en préparation</h4>
+        <p class="step-desc">Notre expert prépare votre analyse numérologique personnalisée.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h4 class="step-title">Recevez votre analyse</h4>
+        <p class="step-desc">Dans les 24 heures, par email ou WhatsApp selon votre préférence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider" style="position:relative;z-index:1;margin:0 40px;"></div>
+
+  <!-- TESTIMONIALS -->
+  <div style="position:relative;z-index:1;padding:80px 0;overflow:hidden;">
+    <div class="section" style="padding-bottom:0;">
+      <div class="section-header">
+        <p class="section-eyebrow">Témoignages</p>
+        <h2 class="section-title">Ce que disent nos <span>clients</span></h2>
+      </div>
+    </div>
+    <div style="overflow:hidden; padding:20px 0; position:relative;">
+      <div class="testimonials-track" id="testimonialsTrack"></div>
+    </div>
+  </div>
+
+  <div class="divider" style="position:relative;z-index:1;margin:0 40px;"></div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Questions fréquentes</p>
+      <h2 class="section-title">Tout ce que vous devez <span>savoir</span></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <h2 class="cta-band-title">Prêt à découvrir votre destinée ?</h2>
+    <p class="cta-band-sub">Commandez votre analyse numérologique personnalisée maintenant.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="showPage('order')">✦ LANCER VOTRE ANALYSE</button>
+      <a class="whatsapp-btn" href="https://wa.me/22892000000" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Nous contacter sur WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div>
+<!-- /page-home -->
+
+<!-- ============================================================
+     PAGE : BOUTIQUE
+     ============================================================ -->
+<div id="page-boutique" class="page-section">
+  <div style="position:relative;z-index:1;padding:120px 40px 80px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header">
+        <p class="section-eyebrow">Boutique Spirituelle</p>
+        <h1 class="section-title">Produits de <span>Purification & Protection</span></h1>
+        <p class="section-desc">Des outils sacrés sélectionnés pour élever votre vibration, purifier votre espace et renforcer votre protection énergétique.</p>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : COMMANDE / ANALYSE
+     ============================================================ -->
+<div id="page-order" class="page-section">
+  <div class="order-page">
+    <div class="order-container">
+      <div class="order-header">
+        <p class="section-eyebrow" style="justify-content:center;">Votre Chemin de Vie vous Attend</p>
+        <h1 class="order-title">Commandez votre Analyse</h1>
+        <p class="order-subtitle">Remplissez vos informations pour recevoir une analyse numérologique personnalisée et complète.</p>
+      </div>
+      <div class="form-card">
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom *</label>
+              <input class="form-input" type="text" placeholder="Votre nom de famille" required id="f-nom" name="Nom">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prénom *</label>
+              <input class="form-input" type="text" placeholder="Votre prénom" required id="f-prenom" name="Prénom">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date de naissance *</label>
+              <input class="form-input" type="date" required id="f-dob" name="Date de naissance">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Heure de naissance <span class="form-optional">(facultatif)</span></label>
+              <input class="form-input" type="time" id="f-hob" name="Heure de naissance">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Lieu de naissance *</label>
+              <input class="form-input" type="text" placeholder="Ville, Pays" required id="f-lieu" name="Lieu de naissance">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Adresse Email *</label>
+              <input class="form-input" type="email" placeholder="votre@email.com" required id="f-email" name="Email">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Numéro WhatsApp *</label>
+              <input class="form-input" type="tel" placeholder="+228 XX XX XX XX" required id="f-whatsapp" name="WhatsApp">
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <span class="summary-icon">🔮</span>
+            <div class="summary-content">
+              <h3 class="summary-title">Analyse Numérologique Complète Personnalisée</h3>
+              <p class="summary-detail">Chemin de vie · Nombre de destin · Mission d'âme · Cycles karmiques · Année personnelle · Recommandations pratiques<br>
+              <strong style="color:var(--gold);">Réponse sous 24 heures maximum.</strong></p>
+            </div>
+            <span class="summary-price">7 000 FCFA</span>
+          </div>
+
+          
+
+          <button type="submit" class="btn-pay">
+            <span class="lock-icon">🔐</span>
+            PAYER LA CONSULTATION — 7000 FCFA
+          </button>
+        </form>
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:16px;">
+          🔒 Paiement sécurisé · Confidentialité garantie · Remboursement si non livré
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : CONFIRMATION
+     ============================================================ -->
+<div id="page-confirmation" class="page-section">
+  <div class="confirmation-page">
+    <div class="confirmation-card">
+      <div class="confirmation-icon">✓</div>
+      <h1 class="confirmation-title">Merci pour votre confiance ✦</h1>
+      <p class="confirmation-msg">
+        Votre paiement a bien été reçu. Votre analyse numérologique personnalisée est en cours de préparation.<br><br>
+        Vous recevrez votre résultat dans un délai maximum de <strong style="color:var(--gold)">24 heures</strong> sur l'adresse email ou le numéro WhatsApp renseigné.
+      </p>
+      <div class="confirmation-ref" id="confirmRef">Référence : #CSN-000000</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage('home')">✦ Retour à l'Accueil</button>
+        <button class="btn-secondary" onclick="showPage('blog')">Lire notre Blog</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : BLOG
+     ============================================================ -->
+<div id="page-blog" class="page-section">
+  <div style="position:relative;z-index:1;padding:120px 40px 80px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-header">
+        <p class="section-eyebrow">Savoir & Connaissance</p>
+        <h1 class="section-title">Blog <span>Numérologique</span></h1>
+        <p class="section-desc">Approfondissez votre compréhension des lois vibratoires et des mystères que la numérologie vous révèle.</p>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : ARTICLE
+     ============================================================ -->
+<div id="page-article" class="page-section">
+  <div class="article-page">
+    <div class="article-container">
+      <button class="back-btn" onclick="showPage('blog')">← Retour au Blog</button>
+      <div id="articleContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : À PROPOS
+     ============================================================ -->
+<div id="page-about" class="page-section">
+  <div style="position:relative;z-index:1;padding:120px 40px 80px;">
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="section-header">
+        <p class="section-eyebrow">Notre Mission</p>
+        <h1 class="section-title">À propos de <span>Consultation Spirituelle Numérologique</span></h1>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:60px;">
+        <div style="font-size:0.95rem;line-height:1.9;color:var(--text-muted);">
+          <p style="margin-bottom:20px;">Depuis plus de 11 ans, nous accompagnons des milliers de personnes à travers l'Afrique et le monde vers une meilleure compréhension de leur chemin de vie grâce à la numérologie sacrée.</p>
+          <p style="margin-bottom:20px;">La numérologie est une science ancestrale qui révèle les codes vibratoires inscrits dans votre identité et votre date de naissance. Ces nombres ne sont pas de simples chiffres : ils sont le reflet de votre âme, de votre mission et de votre potentiel.</p>
+          <p>Notre approche est rigoureuse, bienveillante et profondément ancrée dans les traditions numérologique pythagoricienne et kabbalistique.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(107,33,168,0.15),rgba(212,175,55,0.05));border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center;">
+          <div style="font-size:5rem;margin-bottom:20px;">🔮</div>
+          <h3 style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:12px;">Notre Engagement</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;">Précision · Authenticité · Bienveillance · Confidentialité · Excellence</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div class="benefit-card">
+          <div class="benefit-icon">📿</div>
+          <h3 class="benefit-title">Science Ancestrale</h3>
+          <p class="benefit-desc">La numérologie est pratiquée depuis des millénaires. Pythagore, Platon et les grands mystiques l'ont utilisée pour comprendre l'univers.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌍</div>
+          <h3 class="benefit-title">Présents en Afrique</h3>
+          <p class="benefit-desc">Basés au Togo, nous servons des clients dans toute l'Afrique de l'Ouest et la diaspora africaine dans le monde entier.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">💫</div>
+          <h3 class="benefit-title">Approche Holistique</h3>
+          <p class="benefit-desc">Au-delà des chiffres, nous intégrons la symbolique spirituelle, les cycles cosmiques et la sagesse traditionnelle africaine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE : ADMIN LOGIN
+     ============================================================ -->
+<div id="page-admin" class="page-section">
+  <div class="admin-page">
+    <div class="admin-login" id="adminLogin">
+      <div class="admin-login-card">
+        <div style="font-size:3rem;margin-bottom:16px;">🔐</div>
+        <h1 class="admin-login-title">Espace Administrateur</h1>
+        <p class="admin-login-sub">Accès réservé aux gestionnaires autorisés</p>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Identifiant</label>
+          <input class="form-input" type="text" placeholder="admin" id="adminUser">
+        </div>
+        <div class="form-group" style="margin-bottom:24px;">
+          <label class="form-label">Mot de passe</label>
+          <input class="form-input" type="password" placeholder="••••••••" id="adminPass">
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="adminLogin()">CONNEXION</button>
+        <p style="text-align:center;font-size:0.72rem;color:var(--text-muted);margin-top:16px;">admin / admin2024</p>
+      </div>
+    </div>
+    <div class="admin-dashboard" id="adminDashboard" style="display:none;">
+      <div class="admin-sidebar">
+        <div class="admin-logo">✦ Administration</div>
+        <div class="admin-nav-item active" onclick="switchAdminPanel('dashboard',this)"><span>📊</span> Tableau de bord</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('orders',this)"><span>📋</span> Commandes</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('clients',this)"><span>👥</span> Clients</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('products',this)"><span>🛍️</span> Produits</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('payments',this)"><span>💰</span> Paiements</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('blog-admin',this)"><span>📝</span> Blog</div>
+        <div class="admin-nav-item" onclick="switchAdminPanel('stats',this)"><span>📈</span> Statistiques</div>
+        <div class="admin-nav-item" style="margin-top:auto;border-top:1px solid var(--border);padding-top:12px;" onclick="adminLogout()"><span>🚪</span> Déconnexion</div>
+      </div>
+      <div class="admin-content">
+        <!-- DASHBOARD PANEL -->
+        <div id="panel-dashboard" class="admin-panel active">
+          <div class="admin-top-bar">
+            <h2 class="admin-top-title">Tableau de Bord</h2>
+            <div class="admin-top-bar-right">
+              <button class="admin-btn-gold" onclick="exportExcel()">📥 Exporter Excel</button>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><p class="stat-label">Commandes Total</p><p class="stat-value">247</p><p class="stat-change">↑ +12 ce mois</p></div>
+            <div class="stat-card"><p class="stat-label">Revenus (FCFA)</p><p class="stat-value">3.7M</p><p class="stat-change">↑ +180K ce mois</p></div>
+            <div class="stat-card"><p class="stat-label">Clients</p><p class="stat-value">231</p><p class="stat-change">↑ +8 nouveaux</p></div>
+            <div class="stat-card"><p class="stat-label">Taux Satisfaction</p><p class="stat-value">98%</p><p class="stat-change">↑ Excellent</p></div>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Commandes récentes <button class="admin-btn-sm" onclick="switchAdminPanel('orders',null)">Tout voir</button></div>
+            <table>
+              <thead><tr><th>Référence</th><th>Client</th><th>Service</th><th>Montant</th><th>Paiement</th><th>Statut</th></tr></thead>
+              <tbody id="adminRecentOrders"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- ORDERS PANEL -->
+        <div id="panel-orders" class="admin-panel">
+          <div class="admin-top-bar">
+            <h2 class="admin-top-title">Gestion des Commandes</h2>
+            <button class="admin-btn-gold" onclick="exportExcel()">📥 Exporter Excel</button>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Toutes les commandes</div>
+            <table>
+              <thead><tr><th>Référence</th><th>Nom</th><th>Email</th><th>WhatsApp</th><th>Montant</th><th>Paiement</th><th>Date</th><th>Statut</th></tr></thead>
+              <tbody id="adminAllOrders"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- CLIENTS PANEL -->
+        <div id="panel-clients" class="admin-panel">
+          <div class="admin-top-bar"><h2 class="admin-top-title">Gestion des Clients</h2></div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Base clients</div>
+            <table>
+              <thead><tr><th>Nom</th><th>Email</th><th>WhatsApp</th><th>Commandes</th><th>Total dépensé</th><th>Date inscription</th></tr></thead>
+              <tbody id="adminClients"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- PRODUCTS PANEL -->
+        <div id="panel-products" class="admin-panel">
+          <div class="admin-top-bar">
+            <h2 class="admin-top-title">Gestion des Produits</h2>
+            <button class="admin-btn-sm">+ Ajouter produit</button>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Produits de la boutique</div>
+            <table>
+              <thead><tr><th>Icône</th><th>Nom</th><th>Prix</th><th>Ventes</th><th>Stock</th><th>Actions</th></tr></thead>
+              <tbody id="adminProducts"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- PAYMENTS PANEL -->
+        <div id="panel-payments" class="admin-panel">
+          <div class="admin-top-bar"><h2 class="admin-top-title">Gestion des Paiements</h2></div>
+          <div class="stats-grid">
+            <div class="stat-card"><p class="stat-label">TMoney</p><p class="stat-value">1.8M</p><p class="stat-change">FCFA reçus</p></div>
+            <div class="stat-card"><p class="stat-label">Flooz</p><p class="stat-value">1.1M</p><p class="stat-change">FCFA reçus</p></div>
+            <div class="stat-card"><p class="stat-label">Carte</p><p class="stat-value">0.8M</p><p class="stat-change">FCFA reçus</p></div>
+            <div class="stat-card"><p class="stat-label">En attente</p><p class="stat-value">125K</p><p class="stat-change">3 transactions</p></div>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Historique des paiements</div>
+            <table>
+              <thead><tr><th>ID Transaction</th><th>Client</th><th>Montant</th><th>Méthode</th><th>Date</th><th>Statut</th></tr></thead>
+              <tbody id="adminPayments"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- BLOG ADMIN PANEL -->
+        <div id="panel-blog-admin" class="admin-panel">
+          <div class="admin-top-bar">
+            <h2 class="admin-top-title">Gestion du Blog</h2>
+            <button class="admin-btn-sm">+ Nouvel Article</button>
+          </div>
+          <div class="admin-table-card">
+            <div class="admin-table-header">Articles publiés</div>
+            <table>
+              <thead><tr><th>Titre</th><th>Catégorie</th><th>Date</th><th>Vues</th><th>Actions</th></tr></thead>
+              <tbody id="adminBlog"></tbody>
+            </table>
+          </div>
+        </div>
+        <!-- STATS PANEL -->
+        <div id="panel-stats" class="admin-panel">
+          <div class="admin-top-bar"><h2 class="admin-top-title">Statistiques des Ventes</h2></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div class="stat-card" style="padding:28px;">
+              <p class="stat-label">Performance Mensuelle</p>
+              <div style="margin-top:20px;" id="monthlyChart"></div>
+            </div>
+            <div class="stat-card" style="padding:28px;">
+              <p class="stat-label">Répartition Paiements</p>
+              <div style="margin-top:20px;" id="paymentChart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">✦ Consultation Spirituelle Numérologique</p>
+      <p class="footer-brand-desc">Révélez les secrets de votre destinée grâce à la sagesse ancienne de la numérologie. Analyses personnalisées, livraison sous 24h.</p>
+      <div class="footer-social">
+        <a class="footer-social-btn" href="#" title="WhatsApp">💬</a>
+        <a class="footer-social-btn" href="#" title="Facebook">📘</a>
+        <a class="footer-social-btn" href="#" title="Instagram">📸</a>
+        <a class="footer-social-btn" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Navigation</h4>
+      <ul class="footer-links">
+        <li><span onclick="showPage('home')">Accueil</span></li>
+        <li><span onclick="showPage('order')">Commander une analyse</span></li>
+        <li><span onclick="showPage('boutique')">Boutique</span></li>
+        <li><span onclick="showPage('blog')">Blog</span></li>
+        <li><span onclick="showPage('about')">À Propos</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Services</h4>
+      <ul class="footer-links">
+        <li><span>Analyse complète</span></li>
+        <li><span>Chemin de vie</span></li>
+        <li><span>Compatibilité</span></li>
+        <li><span>Année personnelle</span></li>
+        <li><span>Consultation express</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Contact</h4>
+      <ul class="footer-links">
+        <li><span>📱 +228 92 00 00 00</span></li>
+        <li><span>✉️ contact@csn.tg</span></li>
+        <li><span>🌍 Lomé, Togo</span></li>
+        <li><a href="https://wa.me/22892000000" target="_blank">💬 WhatsApp Direct</a></li>
+        <li><span onclick="showPage('admin')">🔐 Admin</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Consultation Spirituelle Numérologique. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <span>Mentions légales</span>
+      <span>Politique de confidentialité</span>
+      <span>CGV</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+const PRODUCTS = [
+  { id:1, icon:'🌿', name:'Encens de Purification', desc:'Mélange sacré de résines et herbes pour purifier votre espace de toutes énergies négatives. Idéal avant une méditation ou une consultation.', price:'2 500 FCFA', num:2500 },
+  { id:2, icon:'🍂', name:'Encens de Benjoin', desc:'Résine précieuse aux propriétés de protection et d\'ancrage. Le benjoin crée un bouclier vibratoire autour de votre aura.', price:'3 000 FCFA', num:3000 },
+  { id:3, icon:'💎', name:'Encens de Myrrhe', desc:'L\'une des résines les plus sacrées de l\'Antiquité. La myrrhe purifie l\'âme, favorise la clairvoyance et élève la vibration spirituelle.', price:'3 500 FCFA', num:3500 },
+  { id:4, icon:'🌱', name:'Sauge Blanche', desc:'Herbe sacrée des peuples autochtones d\'Amérique. La sauge blanche dissout les énergies stagnantes et purifie les espaces de vie.', price:'4 000 FCFA', num:4000 },
+  { id:5, icon:'🪵', name:'Palo Santo', desc:'Le "bois sacré" d\'Amérique du Sud. Son parfum doux et mystique élève l\'esprit, attire la chance et chasse les énergies denses.', price:'3 500 FCFA', num:3500 },
+  { id:6, icon:'🕯️', name:'Bougies Spirituelles de Purification', desc:'Bougies rituelle formulées avec des huiles essentielles purifiantes. Allumez-les pour clarifier votre espace et votre mental.', price:'5 000 FCFA', num:5000 },
+  { id:7, icon:'✨', name:'Huile Spirituelle de Protection', desc:'Blend d\'huiles essentielles sacrées pour renforcer votre bouclier énergétique. À appliquer sur la peau ou diffuser dans votre espace.', price:'6 500 FCFA', num:6500 },
+  { id:8, icon:'💧', name:'Eau Spirituelle de Purification', desc:'Eau florales et cristallines préparée avec des prières et des vibrations de lumière. Aspergez votre espace ou utilisez-la dans votre bain.', price:'4 500 FCFA', num:4500 },
+  { id:9, icon:'🌊', name:'Sel de Purification', desc:'Sel de mer non raffiné infusé aux herbes et cristaux. Tracez des cercles de protection ou ajoutez-le à votre bain purificateur.', price:'2 000 FCFA', num:2000 },
+  { id:10, icon:'📿', name:'Bracelet Énergétique de Protection', desc:'Bracelet de pierres semi-précieuses soigneusement sélectionnées : œil de tigre, obsidienne et tourmaline noire pour une protection maximale.', price:'8 500 FCFA', num:8500 },
+];
+
+const TESTIMONIALS = [
+  { name:'Fatoumata K.', loc:'Lomé, Togo', stars:'★★★★★', text:'Cette analyse a changé ma vie. J\'ai enfin compris pourquoi je vivais ces cycles répétitifs. Depuis, j\'ai pris les bonnes décisions et tout s\'est aligné merveilleusement.' },
+  { name:'Ama B.', loc:'Abidjan, Côte d\'Ivoire', stars:'★★★★★', text:'Absolument précis ! L\'analyse décrivait ma personnalité mieux que je ne me connaissais moi-même. Le service est rapide, professionnel et les recommandations pratiques sont précieuses.' },
+  { name:'Kofi A.', loc:'Accra, Ghana', stars:'★★★★★', text:'J\'étais sceptique mais les résultats m\'ont convaincu. Mon chemin de vie 7 explique parfaitement mon besoin de solitude et de connaissance. Merci pour cette révélation.' },
+  { name:'Mariama S.', loc:'Dakar, Sénégal', stars:'★★★★★', text:'J\'ai commandé l\'analyse pour ma fille avant son choix de carrière. L\'analyse l\'a guidée parfaitement. Elle a choisi la médecine et s\'épanouit pleinement. Merci infiniment !' },
+  { name:'Séraphin M.', loc:'Cotonou, Bénin', stars:'★★★★★', text:'Très professionnel et livré dans les délais promis. L\'analyse couvrait tous les aspects de ma vie. Je la recommande à tous ceux qui cherchent à se comprendre davantage.' },
+  { name:'Aïcha D.', loc:'Bamako, Mali', stars:'★★★★★', text:'Le rapport était de 12 pages, très détaillé et personnalisé. Pas un texte générique ! On voit clairement que c\'est une analyse faite pour moi spécifiquement. Excellent travail.' },
+  { name:'Patience O.', loc:'Lagos, Nigeria', stars:'★★★★★', text:'I ordered for my husband\'s birthday. He was speechless reading his analysis. It touched his core and helped him understand his life mission. Truly incredible service!' },
+  { name:'Céleste N.', loc:'Libreville, Gabon', stars:'★★★★★', text:'La boutique est magnifique aussi ! J\'ai commandé le bracelet de protection et les bougies en même temps que mon analyse. Tout est arrivé parfaitement, une belle expérience.' },
+];
+
+const FAQS = [
+  { q:'Comment fonctionne une analyse numérologique ?', a:'La numérologie utilise les vibrations associées aux chiffres issus de votre nom, prénom et date de naissance. En calculant des nombres-clés (chemin de vie, nombre de destin, etc.), nous révélons votre personnalité profonde, vos dons, vos défis et votre mission de vie.' },
+  { q:'Quel est le délai de livraison de mon analyse ?', a:'Votre analyse personnalisée vous est envoyée dans un délai maximum de 24 heures suivant la confirmation de votre paiement. En général, nous livrons en 6 à 12 heures.' },
+  { q:'Comment vais-je recevoir mon analyse ?', a:'Vous recevrez votre analyse par email ET/OU WhatsApp selon vos préférences renseignées dans le formulaire. Le document est envoyé en PDF ou par message détaillé.' },
+  { q:'Quels moyens de paiement acceptez-vous ?', a:'Nous acceptons TMoney (Togocel), Flooz (Moov) et les cartes bancaires internationales (Visa, MasterCard). Tous les paiements sont sécurisés.' },
+  { q:'Mes données personnelles sont-elles protégées ?', a:'Absolument. Vos informations personnelles sont utilisées uniquement pour la préparation de votre analyse et ne sont jamais partagées avec des tiers. Nous respectons la confidentialité totale.' },
+  { q:'Puis-je commander une analyse pour quelqu\'un d\'autre ?', a:'Oui, vous pouvez commander une analyse en cadeau pour un proche. Il vous suffit de fournir les informations de la personne concernée (nom, date et lieu de naissance) dans le formulaire.' },
+  { q:'L\'analyse est-elle différente pour chaque personne ?', a:'Chaque analyse est intégralement personnalisée. Elle n\'est jamais générée automatiquement. Notre expert réalise manuellement chaque lecture en prenant en compte l\'ensemble de vos données vibratoires.' },
+  { q:'Proposez-vous des consultations en direct ?', a:'Actuellement, nos consultations sont proposées par écrit (email/WhatsApp). Nous travaillons à proposer prochainement des consultations vocales et vidéo. Abonnez-vous à notre newsletter pour être informé.' },
+];
+
+const ARTICLES = [
+  {
+    id:1, icon:'🌟', tag:'Fondamentaux', date:'15 mai 2025', views:1240,
+    title:'Le Chemin de Vie : La Clé Principale de votre Existence',
+    excerpt:'Le chemin de vie est le nombre le plus important de votre thème numérologique. Il révèle votre mission profonde, vos talents naturels et les leçons karmiques que vous êtes venu apprendre.',
+    body:`<h2>Qu'est-ce que le Chemin de Vie ?</h2>
+    <p>Le chemin de vie est calculé à partir de votre date de naissance complète. C'est le nombre le plus important de votre thème numérologique, car il révèle la direction principale de votre existence, les talents que vous avez apportés dans cette incarnation et les défis que vous devrez surmonter.</p>
+    <blockquote>"Votre chemin de vie n'est pas une prison, c'est une invitation à devenir pleinement qui vous êtes."</blockquote>
+    <h2>Comment calculer son Chemin de Vie</h2>
+    <p>Pour calculer votre chemin de vie, additionnez tous les chiffres de votre date de naissance jusqu'à obtenir un nombre à un chiffre (ou un nombre maître 11, 22, 33).</p>
+    <p><strong>Exemple :</strong> Né le 17/03/1990 → 1+7+0+3+1+9+9+0 = 30 → 3+0 = <strong>3</strong></p>
+    <h2>Les 9 Chemins de Vie</h2>
+    <ul>
+      <li><strong>1 – Le Leader :</strong> Pionnier, indépendant, innovateur. Mission : diriger et initier.</li>
+      <li><strong>2 – Le Médiateur :</strong> Diplomate, sensible, coopératif. Mission : unir et harmoniser.</li>
+      <li><strong>3 – Le Créatif :</strong> Expressif, joyeux, inspirant. Mission : communiquer et créer.</li>
+      <li><strong>4 – Le Bâtisseur :</strong> Organisé, fiable, travailleur. Mission : construire des fondations solides.</li>
+      <li><strong>5 – L'Aventurier :</strong> Libre, adaptable, curieux. Mission : expérimenter et évoluer.</li>
+      <li><strong>6 – Le Nourricier :</strong> Aimant, responsable, artiste. Mission : servir et harmoniser le foyer.</li>
+      <li><strong>7 – Le Sage :</strong> Analytique, introspectif, mystique. Mission : chercher et transmettre la connaissance.</li>
+      <li><strong>8 – Le Manifesteur :</strong> Ambitieux, puissant, matérialiste. Mission : maîtriser la puissance et la matière.</li>
+      <li><strong>9 – L'Humaniste :</strong> Généreux, sage, universel. Mission : servir l'humanité et transcender l'ego.</li>
+    </ul>
+    <h2>Aligner sa vie avec son Chemin de Vie</h2>
+    <p>Connaître son chemin de vie n'est que le début. Le vrai travail consiste à aligner vos choix de vie (carrière, relations, lieu de vie) avec les vibrations de votre nombre. C'est ainsi que vous atteignez l'épanouissement profond et la paix intérieure.</p>`
+  },
+  {
+    id:2, icon:'💎', tag:'Nombres Maîtres', date:'8 mai 2025', views:980,
+    title:'Les Nombres Maîtres 11, 22 et 33 : Les Vibrations les Plus Élevées',
+    excerpt:'Les nombres maîtres portent une vibration exceptionnellement puissante. Ils offrent à ceux qui les portent un potentiel spirituel et créatif considérable, mais aussi des défis intenses.',
+    body:`<h2>Qu'est-ce qu'un Nombre Maître ?</h2>
+    <p>En numérologie, certains nombres ne sont jamais réduits : ce sont les nombres maîtres 11, 22 et 33. Ils portent une vibration double — deux fois la puissance du chiffre simple — et convoient une mission spirituelle de premier plan.</p>
+    <blockquote>"Porter un nombre maître est un privilège et une responsabilité. C'est être appelé à rayonner dans le monde."</blockquote>
+    <h2>Le 11 – L'Illuminé</h2>
+    <p>Le 11 est le nombre de la révélation intuitive et de l'inspiration. Les personnes avec ce nombre sont des canaux spirituels naturels, souvent doués de clairvoyance ou de sensibilité extraordinaire. Leur mission est d'inspirer, d'élever et d'éclairer les autres.</p>
+    <h2>Le 22 – Le Maître Bâtisseur</h2>
+    <p>Le 22 combine la sensibilité du 2 avec la puissance pratique du 4. C'est le nombre de ceux qui sont venus pour construire des structures durables — institutions, entreprises, projets — au service de l'humanité. Leur potentiel est presque illimité.</p>
+    <h2>Le 33 – Le Maître Guérisseur</h2>
+    <p>Le 33 est le plus rare et le plus évolué des nombres maîtres. Il représente l'amour inconditionnel, la guérison et le service désintéressé. Les personnes avec ce nombre sont des enseignants de l'âme, souvent des guérisseurs, des artistes ou des leaders spirituels.</p>
+    <h2>Le Défi des Nombres Maîtres</h2>
+    <p>Si la vibration haute des nombres maîtres n'est pas maîtrisée, leurs porteurs peuvent ressentir une pression intense, de l'anxiété ou le sentiment d'être "trop différents". L'intégration consciente de ces vibrations est le chemin vers l'épanouissement.</p>`
+  },
+  {
+    id:3, icon:'🔢', tag:'Symbolisme', date:'2 mai 2025', views:856,
+    title:'La Signification des Nombres de 1 à 9 en Numérologie',
+    excerpt:'Chaque nombre de 1 à 9 porte une énergie unique, un archétype universel. Comprendre ces vibrations fondamentales est la base de toute lecture numérologique.',
+    body:`<h2>Les Archétypes Vibratoires</h2>
+    <p>En numérologie, chaque chiffre de 1 à 9 représente un archétype universel — une énergie primordiale qui se manifeste dans toutes les sphères de la vie. Ces neuf vibrations sont les briques fondamentales de la réalité numérologique.</p>
+    <h2>Les Neuf Vibrations Fondamentales</h2>
+    <ul>
+      <li><strong>1 – L'Énergie Yang :</strong> Début, initiative, individualité, ambition, courage. L'énergie du soleil levant.</li>
+      <li><strong>2 – L'Énergie Yin :</strong> Dualité, harmonie, relation, intuition, réceptivité. L'énergie de la lune.</li>
+      <li><strong>3 – L'Expression :</strong> Créativité, communication, joie, expansion, optimisme. L'énergie de Jupiter.</li>
+      <li><strong>4 – La Structure :</strong> Ordre, travail, stabilité, pragmatisme, construction. L'énergie de la terre.</li>
+      <li><strong>5 – Le Mouvement :</strong> Liberté, changement, adaptabilité, curiosité, expérience. L'énergie du vent.</li>
+      <li><strong>6 – L'Harmonie :</strong> Amour, famille, responsabilité, beauté, service. L'énergie de Vénus.</li>
+      <li><strong>7 – La Sagesse :</strong> Analyse, spiritualité, connaissance, solitude, mystère. L'énergie de Neptune.</li>
+      <li><strong>8 – Le Pouvoir :</strong> Abondance, autorité, karma matériel, ambition, réalisation. L'énergie de Saturne.</li>
+      <li><strong>9 – L'Universel :</strong> Compassion, sagesse achevée, service, transformation, fin de cycle. L'énergie de Mars évolué.</li>
+    </ul>
+    <h2>Comment ces Vibrations se Manifestent</h2>
+    <p>Ces archétypes se retrouvent dans votre chemin de vie, votre nombre d'expression, votre nombre d'âme et tous les autres calculs numérологiques. Chaque nombre dans votre thème colore et nuance les énergies en jeu dans votre existence.</p>`
+  },
+  {
+    id:4, icon:'💑', tag:'Relations', date:'25 avril 2025', views:1102,
+    title:'Compatibilité Numérologique : Trouver l\'Harmonie dans vos Relations',
+    excerpt:'La numérologie peut révéler les dynamiques vibratoires entre deux personnes. Comprendre ces compatibilités aide à naviguer les relations avec plus de conscience et d\'harmonie.',
+    body:`<h2>La Numérologie des Relations</h2>
+    <p>Chaque relation entre deux êtres crée une vibration unique, issue de la combinaison de leurs énergies respectives. La numérologie nous aide à comprendre ces dynamiques, à identifier les zones d'harmonie naturelle et les défis à traverser ensemble.</p>
+    <h2>Les Grandes Affinités Vibratoires</h2>
+    <ul>
+      <li><strong>1 et 5 :</strong> Excellente compatibilité. Deux esprits libres et aventureux qui se stimulent mutuellement.</li>
+      <li><strong>2 et 6 :</strong> Compatibilité de cœur parfaite. Deux natures aimantes qui construisent un foyer harmonieux.</li>
+      <li><strong>3 et 9 :</strong> Compatibilité créative et humaniste. Ensemble, ils inspirent et servent le monde.</li>
+      <li><strong>4 et 8 :</strong> Compatibilité matérielle puissante. Ensemble ils bâtissent de grandes choses durables.</li>
+      <li><strong>7 et 11 :</strong> Compatibilité spirituelle profonde. Une relation d'âme à âme, mystique et intense.</li>
+    </ul>
+    <h2>Les Défis de Certaines Combinaisons</h2>
+    <p>Aucune combinaison n'est impossible, mais certaines demandent plus de travail conscient. Le 1 et le 8, par exemple, peuvent entrer en compétition de pouvoir. Le 4 et le 5 peuvent vivre des tensions entre stabilité et liberté.</p>
+    <blockquote>"La compatibilité numérologique n'est pas un verdict, c'est un outil de conscience pour mieux aimer."</blockquote>
+    <h2>Au-delà de la Compatibilité : Le Karma de Relation</h2>
+    <p>Certaines relations sont karmiques — elles existent pour nous faire évoluer, pas nécessairement pour durer. D'autres sont des relations d'âmes sœurs ou d'âmes jumelles. La numérologie peut aider à distinguer ces types de liens.</p>`
+  },
+  {
+    id:5, icon:'🌙', tag:'Mission', date:'18 avril 2025', views:934,
+    title:'Destin & Mission de Vie : Pourquoi Êtes-vous Ici ?',
+    excerpt:'Votre nombre de destin, calculé à partir de votre nom complet, révèle votre mission de vie — ce que votre âme est venue accomplir dans cette incarnation.',
+    body:`<h2>Le Nombre de Destin</h2>
+    <p>Le nombre de destin (ou nombre d'expression) est calculé en convertissant chaque lettre de votre nom complet en chiffre selon la table pythagoricienne. Ce nombre révèle vos talents naturels, vos aptitudes profondes et la manière dont vous êtes destiné à exprimer votre être dans le monde.</p>
+    <h2>La Différence entre Chemin de Vie et Destin</h2>
+    <p>Le chemin de vie (issu de la date de naissance) est le contexte de votre voyage. Le nombre de destin (issu du nom) est la manière dont vous voyagez — vos outils, vos dons et votre expression naturelle dans le monde.</p>
+    <blockquote>"Votre nom n'a pas été donné par hasard. Il vibre à la fréquence exacte de votre mission d'âme."</blockquote>
+    <h2>Comment Reconnaître sa Mission</h2>
+    <ul>
+      <li>Ce qui vous passionne naturellement, sans effort particulier</li>
+      <li>Les domaines où vous excellez intuitivement</li>
+      <li>Les situations qui vous mettent dans un état de flow</li>
+      <li>Ce pour quoi les autres viennent naturellement vous chercher</li>
+    </ul>
+    <h2>Vivre sa Mission au Quotidien</h2>
+    <p>Vivre sa mission ne signifie pas tout quitter pour voyager ou créer une grande œuvre. Cela signifie aligner vos actions quotidiennes avec la vibration de votre nombre. Une personne avec un destin 6 peut vivre sa mission en créant de la beauté dans son foyer ou en prenant soin de sa communauté.</p>`
+  },
+  {
+    id:6, icon:'🔄', tag:'Cycles', date:'10 avril 2025', views:789,
+    title:'Les Cycles de Vie en Numérologie : Les Grandes Saisons de votre Existence',
+    excerpt:'Tout comme la nature a ses saisons, votre vie se déroule en cycles numérологiques. Comprendre ces cycles permet d\'anticiper les moments de changement et d\'agir en alignement.',
+    body:`<h2>La Vie comme Cycle</h2>
+    <p>La numérologie révèle que notre vie n'est pas linéaire mais cyclique. Nous traversons des périodes de construction, de remise en question, de récolte et de transformation. Ces cycles sont inscrits dans notre date de naissance et se déroulent avec une précision remarquable.</p>
+    <h2>Les Trois Cycles Majeurs</h2>
+    <ul>
+      <li><strong>Premier cycle :</strong> De la naissance à environ 28 ans. Gouverné par le mois de naissance. Période de formation et d'apprentissage.</li>
+      <li><strong>Deuxième cycle :</strong> D'environ 28 à 56 ans. Gouverné par le jour de naissance. Période de réalisation et d'expression.</li>
+      <li><strong>Troisième cycle :</strong> De 56 ans jusqu'à la fin de vie. Gouverné par l'année de naissance. Période de sagesse et de transmission.</li>
+    </ul>
+    <h2>Les Pinnacles et les Défis</h2>
+    <p>En plus des cycles majeurs, chaque période de vie est marquée par un pinnacle (sommet d'énergie disponible) et un défi (obstacle principal à surmonter). Connaître ces énergies permet de naviguer les transitions avec beaucoup plus de sérénité.</p>
+    <blockquote>"Comprendre les cycles ne signifie pas prévoir l'avenir, mais apprendre à danser avec le rythme de la vie."</blockquote>`
+  },
+  {
+    id:7, icon:'📅', tag:'Années', date:'3 avril 2025', views:1034,
+    title:'L\'Année Personnelle : Votre Boussole pour l\'Année en Cours',
+    excerpt:'Chaque année, vous entrez dans un cycle numérique qui colore vos expériences. Connaître votre année personnelle vous permet de prendre les meilleures décisions au bon moment.',
+    body:`<h2>Qu'est-ce que l'Année Personnelle ?</h2>
+    <p>L'année personnelle est un cycle de 9 ans qui se renouvelle continuellement. Chaque année de ce cycle porte une vibration spécifique qui influence les événements et opportunités qui se présenteront à vous.</p>
+    <h2>Calculer son Année Personnelle</h2>
+    <p>Additionnez votre jour de naissance + votre mois de naissance + l'année en cours, puis réduisez au chiffre final.</p>
+    <p><strong>Exemple :</strong> Né le 17 mars → 17+03+2025 = 1+7+0+3+2+0+2+5 = 20 → 2</p>
+    <h2>La Signification des 9 Années</h2>
+    <ul>
+      <li><strong>Année 1 :</strong> Nouveau départ. Lancez vos projets, prenez des initiatives. L'énergie favorise les commencements.</li>
+      <li><strong>Année 2 :</strong> Coopération et patience. Cultivez vos relations. Evitez les décisions précipitées.</li>
+      <li><strong>Année 3 :</strong> Expression et créativité. Votre charisme rayonne. Excellente pour les projets créatifs.</li>
+      <li><strong>Année 4 :</strong> Travail et structure. Posez des fondations solides. Bonne santé et organisation requises.</li>
+      <li><strong>Année 5 :</strong> Changement et liberté. Attendez-vous à des mutations. Restez flexible et ouvert.</li>
+      <li><strong>Année 6 :</strong> Famille et responsabilité. Investissement dans les relations et le foyer.</li>
+      <li><strong>Année 7 :</strong> Introspection et spiritualité. Retraite intérieure. Approfondissement de la connaissance de soi.</li>
+      <li><strong>Année 8 :</strong> Abondance et récolte. Ce que vous avez semé lève. Grande énergie matérielle.</li>
+      <li><strong>Année 9 :</strong> Clôture et lâcher-prise. Cycle se termine. Libérez ce qui ne sert plus.</li>
+    </ul>`
+  },
+  {
+    id:8, icon:'⚖️', tag:'Karma', date:'27 mars 2025', views:876,
+    title:'Les Dettes Karmiques : Leçons de Vies Passées',
+    excerpt:'Certains nombres dans votre thème révèlent des "dettes karmiques" — des patterns ou leçons non résolus dans des vies antérieures que vous devez intégrer dans cette incarnation.',
+    body:`<h2>Qu'est-ce qu'une Dette Karmique ?</h2>
+    <p>Dans la pensée numérologique, une dette karmique représente une énergie ou une leçon non maîtrisée dans une vie précédente, qui se réincarne sous forme de défi récurrent dans la vie actuelle. Les nombres karmiques principaux sont 13/4, 14/5, 16/7 et 19/1.</p>
+    <blockquote>"Les dettes karmiques ne sont pas des punitions. Ce sont des invitations à l'évolution de l'âme."</blockquote>
+    <h2>Les Quatre Dettes Karmiques</h2>
+    <ul>
+      <li><strong>13/4 – La Paresse :</strong> Leçon de travail, discipline et persévérance. Vous avez fui vos responsabilités dans une vie passée.</li>
+      <li><strong>14/5 – L'Abus de liberté :</strong> Leçon de modération et de responsabilité dans vos choix de liberté.</li>
+      <li><strong>16/7 – L'Ego et l'amour :</strong> Leçon d'humilité et de réévaluation de l'ego. Tendance aux chutes et recommencements.</li>
+      <li><strong>19/1 – L'Abus de pouvoir :</strong> Leçon d'indépendance saine et de collaboration. Peur de l'isolement.</li>
+    </ul>
+    <h2>Comment Libérer une Dette Karmique</h2>
+    <p>La libération d'une dette karmique passe par la prise de conscience, l'acceptation et le choix conscient d'agir différemment face aux patterns répétitifs. Ce n'est pas une condamnation mais une opportunité d'évolution accélérée.</p>`
+  },
+  {
+    id:9, icon:'⚡', tag:'Vibrations', date:'20 mars 2025', views:945,
+    title:'Les Vibrations Énergétiques : Tout est Nombre, Tout est Fréquence',
+    excerpt:'La numérologie repose sur la loi fondamentale de la vibration : tout dans l\'univers vibre à une fréquence spécifique. Vos pensées, vos mots, votre nom et votre date de naissance vibrent.',
+    body:`<h2>La Loi de la Vibration</h2>
+    <p>Pythagore affirmait : "Tout est nombre." Les physiciens quantiques confirment aujourd'hui que la matière est essentiellement fréquence vibratoire. La numérologie applique ce principe à la vie humaine : votre nom, votre date de naissance, même vos pensées, vibrent à des fréquences mesurables.</p>
+    <h2>Votre Champ Vibratoire Personnel</h2>
+    <p>Votre thème numérologique dessine un champ vibratoire unique. Certaines vibrations sont dominantes, d'autres absentes (les nombres manquants). Cet équilibre vibratoire influence profondément vos expériences de vie.</p>
+    <blockquote>"Vous n'attirez pas ce que vous voulez. Vous attirez ce que vous vibrez."</blockquote>
+    <h2>Élever ses Vibrations par la Numérologie</h2>
+    <ul>
+      <li>Connaître ses nombres dominants et les honorer consciemment</li>
+      <li>Travailler sur les nombres absents pour rééquilibrer le champ</li>
+      <li>Utiliser des outils vibratoires (cristaux, encens, sons) en résonance avec ses nombres</li>
+      <li>Méditer sur les symboles numériques de son thème</li>
+      <li>Aligner ses actions avec les cycles numériques du moment</li>
+    </ul>
+    <h2>Les Nombres Manquants</h2>
+    <p>Les nombres absents de votre thème (chiffres de 1 à 9 qui n'apparaissent pas dans votre nom) indiquent des zones d'apprentissage ou de développement dans cette vie. Ils ne sont pas des faiblesses mais des invitations à évoluer.</p>`
+  },
+  {
+    id:10, icon:'🌸', tag:'Purification', date:'12 mars 2025', views:1187,
+    title:'La Purification Spirituelle : Nettoyer son Espace et son Aura',
+    excerpt:'Avant toute consultation ou pratique spirituelle, la purification est essentielle. Découvrez les techniques ancestrales pour nettoyer votre champ énergétique et créer un espace sacré.',
+    body:`<h2>Pourquoi Purifier son Espace Énergétique ?</h2>
+    <p>Nous absorbons en permanence des énergies de notre environnement — des lieux, des personnes, des situations. Avec le temps, ces énergies peuvent s'accumuler et créer des blocages vibratoires. La purification régulière maintient un champ énergétique clair et réceptif.</p>
+    <h2>Les Méthodes de Purification Traditionnelles</h2>
+    <ul>
+      <li><strong>La fumigation :</strong> Brûler de la sauge blanche, du palo santo ou des encens de myrrhe pour purifier l'espace et l'aura.</li>
+      <li><strong>Le sel :</strong> Placer du sel dans les coins de votre espace ou ajouter du sel à votre bain pour absorber les énergies denses.</li>
+      <li><strong>L'eau florales :</strong> Asperger votre espace ou vous aspperger vous-même avec de l'eau de purification.</li>
+      <li><strong>Les sons :</strong> Cloches tibétaines, chants, musiques de fréquences 432Hz pour dissoudre les énergies stagnantes.</li>
+      <li><strong>Les cristaux :</strong> Selenite, tourmaline noire, obsidienne pour absorber et transformer les énergies négatives.</li>
+    </ul>
+    <blockquote>"Un espace purifié est un espace où les miracles peuvent se produire."</blockquote>
+    <h2>Le Rituel de Purification Mensuel</h2>
+    <p>Idéalement lors de chaque nouvelle lune, réalisez un grand nettoyage énergétique de votre espace de vie : ouvrez les fenêtres, brûlez de la sauge blanche ou du palo santo, posez du sel dans les coins, puis fermez le rituel en allumant une bougie dorée et en posant une intention claire.</p>
+    <h2>La Purification de l'Aura</h2>
+    <p>Votre aura — votre corps énergétique — a besoin d'un nettoyage régulier tout autant que votre corps physique. Un bain de sel, une séance de méditation avec visualisation de lumière blanche, ou l'application d'une huile de protection sont d'excellents moyens d'entretenir votre hygiène vibratoire.</p>`
+  },
+];
+
+// ===== ADMIN DATA =====
+const ORDERS_DB = [
+  { ref:'CSN-001247', name:'Fatoumata K.', email:'f.kone@gmail.com', wa:'+22890112233', amount:'15 000 FCFA', payment:'TMoney', date:'05/06/2025', status:'paid' },
+  { ref:'CSN-001246', name:'Kofi Asante', email:'k.asante@yahoo.com', wa:'+23320445566', amount:'15 000 FCFA', payment:'Carte', date:'04/06/2025', status:'paid' },
+  { ref:'CSN-001245', name:'Ama Boateng', email:'ama.b@hotmail.com', wa:'+22507889900', amount:'15 000 FCFA', payment:'Flooz', date:'03/06/2025', status:'paid' },
+  { ref:'CSN-001244', name:'Séraphin M.', email:'s.m@mail.com', wa:'+22997001122', amount:'15 000 FCFA', payment:'TMoney', date:'02/06/2025', status:'pending' },
+  { ref:'CSN-001243', name:'Mariama S.', email:'mariama@gmail.com', wa:'+22178334455', amount:'15 000 FCFA', payment:'Flooz', date:'01/06/2025', status:'paid' },
+];
+
+// ===== CART =====
+let cart = [];
+
+function addToCart(product) {
+  cart.push(product);
+  updateCartUI();
+  showToast(`✨ ${product.name} ajouté au panier`);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.length;
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('mobileCartCount').textContent = count;
+
+  const items = document.getElementById('cartItems');
+  const total = cart.reduce((s, p) => s + p.num, 0);
+
+  if(cart.length === 0) {
+    items.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:20px;">Votre panier est vide</p>';
+  } else {
+    items.innerHTML = cart.map((p, i) => `
+      <div class="cart-item">
+        <span class="cart-item-icon">${p.icon}</span>
+        <div class="cart-item-details">
+          <p class="cart-item-name">${p.name}</p>
+          <p class="cart-item-price">${p.price}</p>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartTotal').textContent = total.toLocaleString() + ' FCFA';
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function cartCheckout() {
+  toggleCart();
+  showToast('Redirection vers le paiement...');
+  setTimeout(() => showPage('order'), 500);
+}
+
+// ===== PAGES =====
+function showPage(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if(el) { el.classList.add('active'); window.scrollTo(0,0); }
+  
+  const footer = document.getElementById('mainFooter');
+  if(page === 'admin') footer.style.display = 'none';
+  else footer.style.display = '';
+
+  if(page === 'boutique') renderProducts();
+  if(page === 'blog') renderBlog();
+}
+
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ===== STARS =====
+function createStars() {
+  const sf = document.getElementById('starfield');
+  for(let i = 0; i < 200; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      --dur:${2+Math.random()*4}s;
+      --delay:${Math.random()*4}s;
+      --min-op:${0.05+Math.random()*0.1};
+      --max-op:${0.4+Math.random()*0.6};
+    `;
+    sf.appendChild(s);
+  }
+}
+
+// ===== TESTIMONIALS =====
+function renderTestimonials() {
+  const doubled = [...TESTIMONIALS, ...TESTIMONIALS];
+  const track = document.getElementById('testimonialsTrack');
+  track.innerHTML = doubled.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-stars">${t.stars}</div>
+      <p class="testimonial-text">"${t.text}"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">${t.name[0]}</div>
+        <div>
+          <p class="testimonial-name">${t.name}</p>
+          <p class="testimonial-location">${t.loc}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== FAQ =====
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQS.map((f,i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-question" onclick="toggleFAQ(${i})">
+        ${f.q}
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">${f.a}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const item = document.getElementById('faq-'+i);
+  const ans = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-answer').style.maxHeight = '0'; });
+  if(!isOpen) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+
+// ===== PRODUCTS =====
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  if(!grid) return;
+  grid.innerHTML = PRODUCTS.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <div class="product-img-glow"></div>
+        <span>${p.icon}</span>
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <span class="product-price">${p.price}</span>
+          <button class="btn-order" onclick='addToCart(${JSON.stringify(p)})'>🛒 Ajouter</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== BLOG =====
+function renderBlog() {
+  const grid = document.getElementById('blogGrid');
+  if(!grid) return;
+  grid.innerHTML = ARTICLES.map(a => `
+    <div class="blog-card" onclick="showArticle(${a.id})">
+      <div class="blog-card-thumb">${a.icon}</div>
+      <div class="blog-card-body">
+        <span class="blog-tag">${a.tag}</span>
+        <h3 class="blog-card-title">${a.title}</h3>
+        <p class="blog-card-excerpt">${a.excerpt}</p>
+        <div class="blog-card-meta">
+          <span class="blog-read-more">Lire l'article →</span>
+          <span class="blog-date">${a.date}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showArticle(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  if(!a) return;
+  document.getElementById('articleContent').innerHTML = `
+    <div class="article-header">
+      <span class="blog-tag">${a.tag}</span>
+      <h1 class="article-title">${a.title}</h1>
+      <p class="article-meta">📅 ${a.date} &nbsp;·&nbsp; 👁️ ${a.views} vues</p>
+    </div>
+    <div class="article-body">${a.body}</div>
+    <div style="margin-top:50px;padding-top:30px;border-top:1px solid var(--border);text-align:center;">
+      <p style="color:var(--text-muted);margin-bottom:20px;font-style:italic;">Découvrez ce que la numérologie révèle sur votre vie</p>
+      <button class="btn-primary" onclick="showPage('order')">✦ COMMANDER MON ANALYSE</button>
+    </div>
+  `;
+  showPage('article');
+}
+
+// ===== PAYMENT SELECTION =====
+function selectPayment(el) {
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+  el.closest('.payment-option').classList.add('selected');
+}
+
+// ===== ORDER SUBMISSION =====
+function submitOrder(e) {
+  e.preventDefault();
+  const form = document.getElementById('orderForm');
+  const nom = document.getElementById('f-nom').value;
+  const prenom = document.getElementById('f-prenom').value;
+  const ref = 'CSN-' + String(Date.now()).slice(-6);
+  document.getElementById('confirmRef').textContent = 'Référence : #' + ref;
+
+  const paymentChecked = form.querySelector('input[name="payment"]:checked');
+  const paymentLabel = paymentChecked ? paymentChecked.value : '';
+
+  // Simulate DB save
+  const order = {
+    ref, name: `${prenom} ${nom}`,
+    email: document.getElementById('f-email').value,
+    wa: document.getElementById('f-whatsapp').value,
+    amount: '15 000 FCFA', payment: 'TMoney',
+    date: new Date().toLocaleDateString('fr-FR'),
+    status: 'paid'
+  };
+  ORDERS_DB.unshift(order);
+
+  // Envoi des informations par email via FormSubmit
+  const formData = new FormData(form);
+  formData.append('Référence', ref);
+  formData.append('Montant', '15 000 FCFA');
+  formData.append('_subject', `Nouvelle commande #${ref} — ${prenom} ${nom}`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+
+  fetch('https://formsubmit.co/ajax/anaelconsult777@gmail.com', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  }).catch(() => {
+    // En cas d'échec réseau, on continue quand même l'expérience utilisateur
+    console.error('Échec de l\'envoi du formulaire à FormSubmit');
+  });
+
+  showPage('confirmation');
+  showToast('✅ Paiement confirmé ! Analyse en préparation.');
+  document.getElementById('orderForm').reset();
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+}
+
+// ===== ADMIN =====
+function adminLogin() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if(u === 'admin' && p === 'admin2024') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'flex';
+    renderAdminTables();
+    showToast('✅ Connexion réussie');
+  } else {
+    showToast('❌ Identifiants incorrects');
+  }
+}
+
+function adminLogout() {
+  document.getElementById('adminLogin').style.display = 'flex';
+  document.getElementById('adminDashboard').style.display = 'none';
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+}
+
+function switchAdminPanel(panel, el) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+panel).classList.add('active');
+  if(el) { document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active')); el.classList.add('active'); }
+}
+
+function renderAdminTables() {
+  // Recent orders (dashboard)
+  const tbody = document.getElementById('adminRecentOrders');
+  if(tbody) tbody.innerHTML = ORDERS_DB.slice(0,5).map(o => `
+    <tr><td>${o.ref}</td><td>${o.name}</td><td>Analyse numérologique</td><td>${o.amount}</td><td>${o.payment}</td><td><span class="status-badge status-${o.status}">${o.status === 'paid' ? 'Payé' : 'En attente'}</span></td></tr>
+  `).join('');
+
+  // All orders
+  const tbody2 = document.getElementById('adminAllOrders');
+  if(tbody2) tbody2.innerHTML = ORDERS_DB.map(o => `
+    <tr><td>${o.ref}</td><td>${o.name}</td><td>${o.email}</td><td>${o.wa}</td><td>${o.amount}</td><td>${o.payment}</td><td>${o.date}</td><td><span class="status-badge status-${o.status}">${o.status === 'paid' ? 'Payé' : 'En attente'}</span></td></tr>
+  `).join('');
+
+  // Clients
+  const tbody3 = document.getElementById('adminClients');
+  if(tbody3) tbody3.innerHTML = ORDERS_DB.map(o => `
+    <tr><td>${o.name}</td><td>${o.email}</td><td>${o.wa}</td><td>1</td><td>${o.amount}</td><td>${o.date}</td></tr>
+  `).join('');
+
+  // Products
+  const tbody4 = document.getElementById('adminProducts');
+  if(tbody4) tbody4.innerHTML = PRODUCTS.map(p => `
+    <tr><td style="font-size:1.5rem">${p.icon}</td><td>${p.name}</td><td>${p.price}</td><td>${Math.floor(Math.random()*30)+5}</td><td style="color:#68d391">En stock</td><td><button class="admin-btn-sm" style="padding:6px 12px;font-size:0.72rem;">Modifier</button></td></tr>
+  `).join('');
+
+  // Payments
+  const tbody5 = document.getElementById('adminPayments');
+  if(tbody5) tbody5.innerHTML = ORDERS_DB.map((o,i) => `
+    <tr><td>TXN-${String(Date.now()-i*10000).slice(-8)}</td><td>${o.name}</td><td>${o.amount}</td><td>${o.payment}</td><td>${o.date}</td><td><span class="status-badge status-${o.status}">${o.status === 'paid' ? 'Validé' : 'Pending'}</span></td></tr>
+  `).join('');
+
+  // Blog admin
+  const tbody6 = document.getElementById('adminBlog');
+  if(tbody6) tbody6.innerHTML = ARTICLES.map(a => `
+    <tr><td>${a.title}</td><td>${a.tag}</td><td>${a.date}</td><td>${a.views}</td><td><button class="admin-btn-sm" style="padding:6px 12px;font-size:0.72rem;">Modifier</button></td></tr>
+  `).join('');
+
+  // Stats charts
+  renderStatsCharts();
+}
+
+function renderStatsCharts() {
+  const monthly = document.getElementById('monthlyChart');
+  const payment = document.getElementById('paymentChart');
+  const months = ['Jan','Fév','Mar','Avr','Mai','Jun'];
+  const vals = [18,22,31,28,35,42];
+  const max = Math.max(...vals);
+  if(monthly) monthly.innerHTML = `
+    <div style="display:flex;align-items:flex-end;gap:8px;height:100px;">
+      ${months.map((m,i) => `
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div style="width:100%;background:linear-gradient(to top,var(--violet),var(--violet-light));border-radius:4px 4px 0 0;height:${(vals[i]/max)*80}px;"></div>
+          <span style="font-size:0.65rem;color:var(--text-muted);">${m}</span>
+        </div>
+      `).join('')}
+    </div>
+    <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:10px;">Commandes par mois</p>
+  `;
+
+  if(payment) {
+    const pData = [{l:'TMoney',v:48,c:'var(--violet)'},{l:'Flooz',v:30,c:'var(--gold)'},{l:'Carte',c:'#4a9eff',v:22}];
+    payment.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${pData.map(p => `
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.78rem;">
+              <span style="color:var(--text-body)">${p.l}</span>
+              <span style="color:var(--gold)">${p.v}%</span>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border-radius:4px;height:6px;">
+              <div style="width:${p.v}%;background:${p.c};border-radius:4px;height:100%;"></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:12px;">Répartition des paiements</p>
+    `;
+  }
+}
+
+function exportExcel() {
+  const rows = [['Référence','Nom','Email','WhatsApp','Montant','Paiement','Date','Statut']];
+  ORDERS_DB.forEach(o => rows.push([o.ref,o.name,o.email,o.wa,o.amount,o.payment,o.date,o.status]));
+  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'commandes-csn.csv'; a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Export Excel téléchargé !');
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  createStars();
+  renderTestimonials();
+  renderFAQ();
+  updateCartUI();
+
+  // Remove loader
+  setTimeout(() => {
+    const s = document.getElementById('spinner');
+    s.classList.add('hidden');
+    setTimeout(() => s.remove(), 500);
+  }, 1200);
+
+  // Scroll effect on nav
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if(window.scrollY > 50) nav.style.background = 'rgba(8,11,22,0.98)';
+    else nav.style.background = 'rgba(10,14,26,0.85)';
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.benefit-card, .product-card, .blog-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+});
+</script>
+</body>
+</html>
